@@ -4,7 +4,8 @@
   "description": "- This is a personal project of mine, I have always been interested in Chemistry, I want to use my programming skill to build a system to look up information about elements and calculating the molecular weight of a compound.",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "start": "node --watch server.js"
   },
   "repository": {
     "type": "git",
@@ -18,5 +19,8 @@
   "homepage": "https://github.com/baomdoan/Chemistry-Information-Sheet#readme",
   "devDependencies": {
     "vitest": "^5.0.1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

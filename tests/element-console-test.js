@@ -1,7 +1,7 @@
 //import { getElementData } from "./element-data.js";
 //import { filterElement } from "./element-data.js";
 
-const utils = require("./element-data");
+const utils = require("../public/js/element-data");
 
 async function main() {
   const elementData = await utils.getElementData();

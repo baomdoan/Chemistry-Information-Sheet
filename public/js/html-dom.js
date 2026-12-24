@@ -1,6 +1,20 @@
 const container = document.getElementById("element-display");
+const message = document.getElementById("element-message");
+
+export function clearResult() {
+  container.textContent = "";
+  message.textContent = "";
+}
+
+export function renderNoResult() {
+  container.textContent = "";
+  message.textContent = "No matching element found.";
+}
 
 export function renderData(elementData) {
+  container.textContent = "";
+  message.textContent = "";
+
   const unorderList = document.createElement("ul");
 
   Object.entries(elementData).forEach(([key, value]) => {
@@ -28,3 +42,17 @@ export function renderData(elementData) {
 
   container.appendChild(unorderList);
 }
+//
+// export function renderElementList(elementData) {
+//   container.textContent = "";
+//   message.textContent = "";
+//
+//   const list = document.createElement("ul");
+//
+//   elementData.forEach((element) => {
+//     const item = document.createElement("li");
+//     item.textContent = `${element.AtomicNumber} - ${element.Name}`;
+//     list.appendChild(item);
+//   });
+//   container.appendChild(list);
+// }
