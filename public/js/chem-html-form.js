@@ -3,22 +3,24 @@ const elementInput = document.getElementById("element-input");
 const elementInputError = document.getElementById("element-input-error");
 const elementDisplay = document.getElementById("element-display");
 import { getData } from "./element-data.js";
-import { filterElement } from "./js-html-functions.js";
+import { liveFilterElement } from "./js-html-functions.js";
 import { renderData, renderNoResult, clearResult } from "./html-dom.js";
 
 let elementsArray = [];
-let elements;
 
 form.noValidate = true;
 async function startApp() {
-  elements = await getData();
-  elementsArray = await getData();
+  //elements = await getData();
+  const data = await getData();
+  if (!data) return;
+
+  elementsArray = [...data.elementByNumber.values()];
 }
 
 function liveFilter() {
   const query = elementInput.value;
 
-  const matches = filterElement(query, elementsArray);
+  const matches = liveFilterElement(query, elementsArray);
 
   if (!query.trim()) {
     clearResult();
@@ -30,7 +32,7 @@ function liveFilter() {
     return;
   }
 
-  renderData(matches);
+  renderData(matches[0]);
 }
 
 form.addEventListener("submit", (event) => {
@@ -55,8 +57,12 @@ form.addEventListener("submit", (event) => {
   // }
 });
 
-elementInput.addEventListener("elementInput", () => {
+elementInput.addEventListener("input", () => {
   liveFilter();
+});
+
+form.addEventListener("reset", () => {
+  clearResult();
 });
 
 startApp();

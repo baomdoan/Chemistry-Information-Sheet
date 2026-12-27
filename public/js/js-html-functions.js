@@ -1,10 +1,7 @@
 export function filterElement(userInput, elementIndexes) {
   const input = String(userInput).trim().toLowerCase();
 
-  if (!input)
-    throw new Error(
-      "Invalid response. Please enter an element name, symbol or atomic number.",
-    );
+  if (!input) return null;
 
   let element;
 
